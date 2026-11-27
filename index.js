@@ -5,17 +5,58 @@ const ctx = canvas.getContext("2d");
 const SCREEN_W = 1280, SCREEN_H = 720;
 const playerImg = new Image(); playerImg.src = "assets/sprite.png";
 const platformImg = new Image(); platformImg.src = "assets/platform.png";
-const bounceSound = new Audio("assets/bounce.mp3");
-bounceSound.volume = 0.45;
+
+let bounceAudioCtx = null;
+let bounceBuffer = null;
+let bounceSource = null;
+let bounceGain = null;
 let lastBounceSound = 0;
 
+async function initBounceSound() {
+  try {
+    if (!bounceAudioCtx) {
+      bounceAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+
+    if (bounceAudioCtx.state === "suspended") {
+      await bounceAudioCtx.resume();
+    }
+
+    if (!bounceBuffer) {
+      const response = await fetch("assets/bounce.mp3");
+      if (!response.ok) throw new Error("Could not load bounce.mp3");
+
+      const audioData = await response.arrayBuffer();
+      bounceBuffer = await bounceAudioCtx.decodeAudioData(audioData);
+    }
+  } catch (e) {
+    console.error("Bounce sound loading failed:", e);
+  }
+}
+
 function playBounceSound() {
+  if (!bounceBuffer || !bounceAudioCtx || bounceAudioCtx.state !== "running") return;
+
   const now = performance.now();
-  if (now - lastBounceSound < 100) return;
+  if (now - lastBounceSound < 80) return;
   lastBounceSound = now;
-  bounceSound.pause();
-  bounceSound.currentTime = 0;
-  bounceSound.play().catch(() => {});
+
+  if (bounceSource) {
+    try {
+      bounceSource.stop();
+    } catch (e) {}
+  }
+
+  bounceSource = bounceAudioCtx.createBufferSource();
+  bounceGain = bounceAudioCtx.createGain();
+
+  bounceSource.buffer = bounceBuffer;
+  bounceGain.gain.value = 0.45;
+
+  bounceSource.connect(bounceGain);
+  bounceGain.connect(bounceAudioCtx.destination);
+
+  bounceSource.start();
 }
 
 function imageReady(img) { return img.complete && img.naturalWidth > 0; }
@@ -78,8 +119,9 @@ function startGame(diff) {
   document.getElementById('right').style.display = 'none';
    document.getElementById('btm').style.display = 'none';
   canvas.style.display = 'block';
-  initMic(); 
-  
+  initMic();
+  initBounceSound();
+
   platforms = [];
   platformId = 1;
   score = 0;
@@ -146,7 +188,7 @@ function update(dt) {
       bounceForce = 600 + (smoothedVoice * 800); 
     }
     velocityY = -bounceForce;
-    playBounceSound(); 
+    playBounceSound();
   }
   onGround = false; 
   
