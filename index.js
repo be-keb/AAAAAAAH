@@ -1,9 +1,22 @@
+
 "use strict";
 const canvas = document.getElementById("game");
 const ctx = canvas.getContext("2d");
 const SCREEN_W = 1280, SCREEN_H = 720;
 const playerImg = new Image(); playerImg.src = "assets/sprite.png";
 const platformImg = new Image(); platformImg.src = "assets/platform.png";
+const bounceSound = new Audio("assets/bounce.mp3");
+bounceSound.volume = 0.45;
+let lastBounceSound = 0;
+
+function playBounceSound() {
+  const now = performance.now();
+  if (now - lastBounceSound < 100) return;
+  lastBounceSound = now;
+  bounceSound.pause();
+  bounceSound.currentTime = 0;
+  bounceSound.play().catch(() => {});
+}
 
 function imageReady(img) { return img.complete && img.naturalWidth > 0; }
 
@@ -132,7 +145,8 @@ function update(dt) {
     if (smoothedVoice > 0.1) {
       bounceForce = 600 + (smoothedVoice * 800); 
     }
-    velocityY = -bounceForce; 
+    velocityY = -bounceForce;
+    playBounceSound(); 
   }
   onGround = false; 
   
@@ -145,6 +159,7 @@ function update(dt) {
       playerY = p.y - PLAYER_SIZE;
       velocityY = 0;
       onGround = true;
+      playBounceSound();
       if (!scoredPlatforms.has(p.id)) {
         scoredPlatforms.add(p.id);
         score++;
