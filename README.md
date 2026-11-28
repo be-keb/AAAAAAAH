@@ -25,7 +25,7 @@ AAAAAAAH! is a 2d game built for Hack Club. The game is built around the theme "
 
 ## Demo
 
-[Live Demo]( https://be-keb.github.io/BounceHaven/) 
+[Live Demo]( https://be-keb.github.io/AAAAAAAH) 
 <br>
 [Try on Itch]( https://be-keb.itch.io/bouncehaven)
 <br>
