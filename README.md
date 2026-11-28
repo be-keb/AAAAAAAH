@@ -1,7 +1,7 @@
-<h1><p align="center" font><bold>BounceHaven</bold></p></h1>
+<h1><p align="center" font><bold>AAAAAAAH!</bold></p></h1>
 
 <p align="center">
-  <img src="assets/bnchvn.jpg" alt="BounceHaven" width="600">
+  <img src="assets/bnchvn.jpg" alt="AAAAAAAH!" width="600">
 </p>
 
 <p align="center">
@@ -18,7 +18,7 @@
 ---
 
 ## Overview
-BounceHaven is a interactive 2d game built for Hack Club Haven. The game is built around the theme "BounceBack". 
+AAAAAAAH! is a 2d game built for Hack Club. The game is built around the theme "BounceBack". And you scream AAAAAAAH to control ZACH!!!
 <br>
 <br>
 
