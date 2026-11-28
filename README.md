@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <strong>A 2d game built for HackClub Haven</strong>
+  <strong>A 2d game built for HackClub</strong>
 </p>
 
 <p align="center">
